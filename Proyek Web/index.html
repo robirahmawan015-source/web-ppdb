@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPDB SMKN 4 BANDUNG 2027/2028</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-white text-slate-800">
+
+  <!-- NAVBAR STICKY -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-extrabold text-slate-900 tracking-wide">PPDB<span class="text-indigo-600"> EMP4T</span></a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="index.html" class="text-indigo-600">Beranda</a>
+        <a href="katalog.html" class="text-slate-600 hover:text-indigo-600 transition">Program Keahlian</a>
+        <a href="form-aksi.html" class="text-slate-600 hover:text-indigo-600 transition">Daftar Online</a>
+        <a href="login.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">Login Admin</a>
+      </nav>
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Buka menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="index.html" class="block px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600">Beranda</a>
+      <a href="katalog.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Program Keahlian</a>
+      <a href="form-aksi.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Daftar Online</a>
+      <a href="login.html" class="block px-3 py-2 rounded-lg bg-indigo-600 text-white text-center">Login Admin</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-br from-indigo-50 via-white to-sky-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full">Pendaftaran Dibuka &bull; TA 2027/2028</span>
+        <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+          Wujudkan Karirmu <span class="text-indigo-600">Bersama SMKN 4 BANDUNG</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-xl">
+          Daftar secara online dari rumah: isi formulir bertahap, unggah berkas, dan pantau hasil seleksi tanpa antre di sekolah.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="form-aksi.html" class="text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-indigo-200 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Daftar Sekarang</a>
+          <a href="katalog.html" class="text-center bg-white hover:bg-slate-50 text-slate-800 font-semibold px-6 py-3 rounded-xl border border-slate-300 transition">Lihat Program Keahlian</a>
+        </div>
+      </div>
+      <!-- Banner kartu info (murni Tailwind) -->
+      <div class="relative">
+        <div class="absolute -inset-4 bg-indigo-200/40 rounded-3xl blur-2xl"></div>
+        <div class="relative bg-white rounded-2xl shadow-xl border border-slate-200 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="font-bold text-slate-800">Kuota Pendaftaran</p>
+            <span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Gelombang 1</span>
+          </div>
+          <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50"><span class="text-2xl"></span><div class="flex-1"><p class="text-sm font-semibold">Rekayasa Perangkat Lunak</p><div class="h-2 mt-1 bg-slate-200 rounded-full"><div class="h-2 w-11/12 bg-amber-500 rounded-full"></div></div></div><span class="text-xs text-slate-500">68/72</span></div>
+          <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50"><span class="text-2xl"></span><div class="flex-1"><p class="text-sm font-semibold">Teknik Komputer &amp; Jaringan</p><div class="h-2 mt-1 bg-slate-200 rounded-full"><div class="h-2 w-1/2 bg-indigo-500 rounded-full"></div></div></div><span class="text-xs text-slate-500">40/72</span></div>
+          <div class="flex items-center gap-4 p-3 rounded-xl bg-slate-50"><span class="text-2xl"></span><div class="flex-1"><p class="text-sm font-semibold">Desain Komunikasi Visual</p><div class="h-2 mt-1 bg-slate-200 rounded-full"><div class="h-2 w-5/6 bg-amber-500 rounded-full"></div></div></div><span class="text-xs text-slate-500">30/36</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-3xl font-extrabold text-indigo-600">8</p><p class="text-sm text-slate-500 mt-1">Program Keahlian</p></div>
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-3xl font-extrabold text-indigo-600">360</p><p class="text-sm text-slate-500 mt-1">Total Kuota Siswa</p></div>
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-3xl font-extrabold text-indigo-600">274</p><p class="text-sm text-slate-500 mt-1">Pendaftar Saat Ini</p></div>
+      <div class="p-5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-3xl font-extrabold text-indigo-600">92%</p><p class="text-sm text-slate-500 mt-1">Lulusan Terserap Kerja/Kuliah</p></div>
+    </div>
+  </section>
+
+  <!-- ALUR PENDAFTARAN -->
+  <section class="bg-slate-50 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Alur Pendaftaran</h2>
+        <p class="mt-3 text-slate-600">Empat langkah mudah, semuanya bisa dilakukan dari HP.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="h-12 w-12 rounded-lg bg-indigo-100 text-2xl flex items-center justify-center">📝</div>
+          <h3 class="mt-4 font-bold text-slate-900">1. Isi Formulir</h3>
+          <p class="mt-2 text-sm text-slate-600">Lengkapi data diri, orang tua, dan sekolah asal.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="h-12 w-12 rounded-lg bg-sky-100 text-2xl flex items-center justify-center">📎</div>
+          <h3 class="mt-4 font-bold text-slate-900">2. Unggah Berkas</h3>
+          <p class="mt-2 text-sm text-slate-600">Kartu keluarga, rapor, dan pas foto dalam format digital.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="h-12 w-12 rounded-lg bg-amber-100 text-2xl flex items-center justify-center">✅</div>
+          <h3 class="mt-4 font-bold text-slate-900">3. Verifikasi Panitia</h3>
+          <p class="mt-2 text-sm text-slate-600">Panitia memeriksa berkas dan menetapkan status.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-lg hover:-translate-y-1 transition">
+          <div class="h-12 w-12 rounded-lg bg-emerald-100 text-2xl flex items-center justify-center">🎓</div>
+          <h3 class="mt-4 font-bold text-slate-900">4. Pengumuman</h3>
+          <p class="mt-2 text-sm text-slate-600">Cek hasil seleksi dan lakukan daftar ulang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center">Jadwal Penting</h2>
+    <p class="text-center text-xs text-slate-400 mt-1">(Data contoh untuk keperluan tugas)</p>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl border border-slate-200 bg-white"><p class="text-xs font-semibold text-indigo-600 uppercase">Gelombang 1</p><p class="mt-2 font-bold text-slate-900">4 Jan - 26 Feb 2027</p><p class="mt-1 text-sm text-slate-500">Jalur prestasi dan afirmasi</p></div>
+      <div class="p-6 rounded-xl border border-slate-200 bg-white"><p class="text-xs font-semibold text-indigo-600 uppercase">Gelombang 2</p><p class="mt-2 font-bold text-slate-900">1 Mar - 30 Apr 2027</p><p class="mt-1 text-sm text-slate-500">Jalur zonasi dan reguler</p></div>
+      <div class="p-6 rounded-xl border border-slate-200 bg-white"><p class="text-xs font-semibold text-indigo-600 uppercase">Pengumuman Akhir</p><p class="mt-2 font-bold text-slate-900">14 Mei 2027</p><p class="mt-1 text-sm text-slate-500">Daftar ulang 17 - 21 Mei 2027</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="bg-slate-50 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center">Kata Alumni &amp; Orang Tua</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <figure class="p-6 rounded-xl border border-slate-200 bg-white">
+          <blockquote class="text-sm text-slate-600">"Daftar online sangat membantu, kami tidak perlu izin kerja untuk antre di sekolah."</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3"><span class="h-9 w-9 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center">IW</span><span class="text-sm"><b class="block text-slate-900">Ibu Wulan</b><span class="text-slate-500">Orang tua siswa</span></span></figcaption>
+        </figure>
+        <figure class="p-6 rounded-xl border border-slate-200 bg-white">
+          <blockquote class="text-sm text-slate-600">"Alur jelas, status berkas bisa dicek, dan akhirnya diterima di jurusan impian."</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3"><span class="h-9 w-9 rounded-full bg-emerald-600 text-white text-sm font-bold flex items-center justify-center">DP</span><span class="text-sm"><b class="block text-slate-900">Dimas P.</b><span class="text-slate-500">Alumni</span></span></figcaption>
+        </figure>
+        <figure class="p-6 rounded-xl border border-slate-200 bg-white">
+          <blockquote class="text-sm text-slate-600">"Panitia responsif. Berkas yang salah langsung diberi tahu supaya bisa diperbaiki."</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3"><span class="h-9 w-9 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center">SM</span><span class="text-sm"><b class="block text-slate-900">Salsa M.</b><span class="text-slate-500">Siswa kelas X DKV</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+      <div class="col-span-2 md:col-span-1">
+        <p class="text-xl font-bold text-white">PPDB<span class="text-indigo-400"> EMP4T</span></p>
+        <p class="mt-3 text-xs">Portal penerimaan peserta didik baru SMKN 4 BANDUNG<li><a href="login.html" class="hover:text-white">Login</a></li><li><a href="dashboard.html" class="hover:text-white">Dashboard</a></li></ul></div>
+      <div><p class="font-semibold text-white mb-3">Kontak</p><ul class="space-y-2"><li>Jl. Kliningan No. 6, Bandung</li><li>ppdb@smkn4bdg.sch.id</li><li>Senin - Jumat, 08.00 - 15.00</li></ul></div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-xs">&copy; 2026 PPDB SMKN 4 BANDUNG &bull; Capstone Project XII RPL</div>
+  </footer>
+
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

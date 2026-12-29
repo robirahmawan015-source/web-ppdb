@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Online - PPDB SMK Nusantara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-slate-50 text-slate-800">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-extrabold text-slate-900 tracking-wide">PPDB<span class="text-indigo-600"> Nusantara</span></a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="index.html" class="text-slate-600 hover:text-indigo-600 transition">Beranda</a>
+        <a href="katalog.html" class="text-slate-600 hover:text-indigo-600 transition">Program Keahlian</a>
+        <a href="form-aksi.html" class="text-indigo-600">Daftar Online</a>
+        <a href="login.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">Login Panitia</a>
+      </nav>
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Buka menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Beranda</a>
+      <a href="katalog.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Program Keahlian</a>
+      <a href="form-aksi.html" class="block px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600">Daftar Online</a>
+      <a href="login.html" class="block px-3 py-2 rounded-lg bg-indigo-600 text-white text-center">Login Panitia</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Formulir Pendaftaran Online</h1>
+    <p class="mt-2 text-slate-600">Isi tiga tahap berikut. Pastikan data sesuai dokumen resmi.</p>
+
+    <!-- STEPPER -->
+    <ol id="stepper" class="mt-8 flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+      <li class="flex items-center gap-2"><span class="dot h-8 w-8 rounded-full flex items-center justify-center font-bold">1</span><span class="hidden sm:inline">Data Diri</span></li>
+      <li class="flex-1 h-0.5 bg-slate-200"></li>
+      <li class="flex items-center gap-2"><span class="dot h-8 w-8 rounded-full flex items-center justify-center font-bold">2</span><span class="hidden sm:inline">Orang Tua &amp; Sekolah</span></li>
+      <li class="flex-1 h-0.5 bg-slate-200"></li>
+      <li class="flex items-center gap-2"><span class="dot h-8 w-8 rounded-full flex items-center justify-center font-bold">3</span><span class="hidden sm:inline">Jurusan &amp; Berkas</span></li>
+    </ol>
+
+    <!-- LAYOUT 2 KOLOM: form + ringkasan -->
+    <div class="mt-8 grid lg:grid-cols-3 gap-8 items-start">
+
+      <form id="form" novalidate class="lg:col-span-2 bg-white p-6 sm:p-8 rounded-xl border border-slate-200">
+
+        <!-- TAHAP 1 -->
+        <section class="step space-y-5" data-step="1">
+          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Tahap 1: Data Diri Calon Siswa</h2>
+          <div>
+            <label for="nama" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Lengkap</label>
+            <input id="nama" type="text" placeholder="Sesuai ijazah / akta kelahiran" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <p class="msg hidden mt-1.5 text-xs"></p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="nisn" class="block text-sm font-medium text-slate-700 mb-1.5">NISN</label>
+              <input id="nisn" type="text" inputmode="numeric" maxlength="10" placeholder="10 digit angka" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+              <p class="msg hidden mt-1.5 text-xs"></p>
+            </div>
+            <div>
+              <label for="lahir" class="block text-sm font-medium text-slate-700 mb-1.5">Tanggal Lahir</label>
+              <input id="lahir" type="date" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+              <p class="msg hidden mt-1.5 text-xs"></p>
+            </div>
+          </div>
+          <div>
+            <p class="block text-sm font-medium text-slate-700 mb-2">Jenis Kelamin</p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer"><input type="radio" name="jk" value="Laki-laki" class="peer sr-only" checked>
+                <div class="px-4 py-3 rounded-lg border border-slate-300 text-sm text-center text-slate-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 transition">Laki-laki</div></label>
+              <label class="cursor-pointer"><input type="radio" name="jk" value="Perempuan" class="peer sr-only">
+                <div class="px-4 py-3 rounded-lg border border-slate-300 text-sm text-center text-slate-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 transition">Perempuan</div></label>
+            </div>
+          </div>
+          <div>
+            <label for="hp" class="block text-sm font-medium text-slate-700 mb-1.5">Nomor HP / WhatsApp</label>
+            <input id="hp" type="tel" placeholder="08xxxxxxxxxx" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <p class="msg hidden mt-1.5 text-xs"></p>
+          </div>
+        </section>
+
+        <!-- TAHAP 2 -->
+        <section class="step hidden space-y-5" data-step="2">
+          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Tahap 2: Orang Tua &amp; Sekolah Asal</h2>
+          <div>
+            <label for="ortu" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Orang Tua / Wali</label>
+            <input id="ortu" type="text" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <p class="msg hidden mt-1.5 text-xs"></p>
+          </div>
+          <div>
+            <label for="sekolah" class="block text-sm font-medium text-slate-700 mb-1.5">Asal Sekolah (SMP/MTs)</label>
+            <input id="sekolah" type="text" placeholder="Contoh: SMPN 5 Bandung" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <p class="msg hidden mt-1.5 text-xs"></p>
+          </div>
+          <div>
+            <label for="nilai" class="block text-sm font-medium text-slate-700 mb-1.5">Rata-rata Nilai Rapor (semester 1-5)</label>
+            <input id="nilai" type="number" step="0.01" min="0" max="100" placeholder="Contoh: 85.5" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <p class="msg hidden mt-1.5 text-xs"></p>
+          </div>
+        </section>
+
+        <!-- TAHAP 3 -->
+        <section class="step hidden space-y-5" data-step="3">
+          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Tahap 3: Pilihan Jurusan &amp; Berkas</h2>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="jurusan" class="block text-sm font-medium text-slate-700 mb-1.5">Pilihan Jurusan 1</label>
+              <select id="jurusan" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="">Pilih jurusan</option>
+                <option>Rekayasa Perangkat Lunak</option><option>Teknik Komputer &amp; Jaringan</option><option>Desain Komunikasi Visual</option><option>Akuntansi &amp; Keuangan Lembaga</option><option>Bisnis Digital &amp; Pemasaran</option><option>Perhotelan</option><option>Farmasi Klinis &amp; Komunitas</option>
+              </select>
+              <p class="msg hidden mt-1.5 text-xs"></p>
+            </div>
+            <div>
+              <label for="jurusan2" class="block text-sm font-medium text-slate-700 mb-1.5">Pilihan Jurusan 2 (opsional)</label>
+              <select id="jurusan2" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="">Tidak ada</option>
+                <option>Rekayasa Perangkat Lunak</option><option>Teknik Komputer &amp; Jaringan</option><option>Desain Komunikasi Visual</option><option>Akuntansi &amp; Keuangan Lembaga</option><option>Bisnis Digital &amp; Pemasaran</option><option>Perhotelan</option><option>Farmasi Klinis &amp; Komunitas</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <p class="block text-sm font-medium text-slate-700 mb-2">Jalur Pendaftaran</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <label class="cursor-pointer"><input type="radio" name="jalur" value="Zonasi" class="peer sr-only" checked>
+                <div class="px-3 py-3 rounded-lg border border-slate-300 text-sm text-center text-slate-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 transition">Zonasi</div></label>
+              <label class="cursor-pointer"><input type="radio" name="jalur" value="Prestasi" class="peer sr-only">
+                <div class="px-3 py-3 rounded-lg border border-slate-300 text-sm text-center text-slate-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 transition">Prestasi</div></label>
+              <label class="cursor-pointer"><input type="radio" name="jalur" value="Afirmasi" class="peer sr-only">
+                <div class="px-3 py-3 rounded-lg border border-slate-300 text-sm text-center text-slate-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 transition">Afirmasi</div></label>
+              <label class="cursor-pointer"><input type="radio" name="jalur" value="Perpindahan" class="peer sr-only">
+                <div class="px-3 py-3 rounded-lg border border-slate-300 text-sm text-center text-slate-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 transition">Perpindahan</div></label>
+            </div>
+          </div>
+
+          <div>
+            <label for="berkas" class="block text-sm font-medium text-slate-700 mb-1.5">Unggah Berkas (KK, rapor, pas foto)</label>
+            <input id="berkas" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="block w-full text-sm text-slate-600 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 file:mr-4 file:py-2.5 file:px-4 file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold hover:file:bg-indigo-100">
+            <p class="msg hidden mt-1.5 text-xs"></p>
+          </div>
+
+          <div>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="setuju" type="checkbox" class="mt-0.5 h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-2 focus:ring-indigo-500">
+              <span class="text-sm text-slate-600">Saya menyatakan data yang diisi benar dan bersedia gugur jika terbukti memalsukan dokumen.</span>
+            </label>
+            <p id="msg-setuju" class="hidden mt-1.5 text-xs text-red-600"></p>
+          </div>
+        </section>
+
+        <div id="sukses" class="hidden mt-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-700 font-medium"></div>
+
+        <!-- TOMBOL NAVIGASI -->
+        <div id="nav-btn" class="mt-8 flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
+          <button type="button" id="prev" class="invisible px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-indigo-500">&larr; Kembali</button>
+          <button type="button" id="next" class="px-6 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Lanjut &rarr;</button>
+        </div>
+      </form>
+
+      <!-- RINGKASAN (sticky di desktop) -->
+      <aside class="bg-white p-6 rounded-xl border border-slate-200 lg:sticky lg:top-24">
+        <h2 class="font-bold text-slate-900">Ringkasan Pendaftaran</h2>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">Nama</dt><dd id="r-nama" class="font-medium text-right">-</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">NISN</dt><dd id="r-nisn" class="font-medium text-right">-</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">Asal Sekolah</dt><dd id="r-sekolah" class="font-medium text-right">-</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">Nilai Rapor</dt><dd id="r-nilai" class="font-medium text-right">-</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">Jurusan 1</dt><dd id="r-jurusan" class="font-medium text-right">-</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">Jalur</dt><dd id="r-jalur" class="font-medium text-right">Zonasi</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-slate-500">Berkas</dt><dd id="r-berkas" class="font-medium text-right">0 file</dd></div>
+        </dl>
+        <div class="mt-5 pt-4 border-t border-slate-200 text-xs text-slate-500">
+          Data akan diverifikasi panitia maksimal 3 hari kerja setelah pengiriman.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+      <p><span class="font-bold text-white">PPDB<span class="text-indigo-400"> Nusantara</span></span> &bull; Jl. Pendidikan No. 1, Bandung</p>
+      <p>&copy; 2026 Capstone Project XII RPL</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    // Tandai field: hijau (benar) / merah (salah)
+    function tandai(el, ok, pesan) {
+      var msg = el.parentElement.querySelector('.msg');
+      el.classList.remove('border-slate-300', 'border-red-500', 'border-emerald-500', 'focus:ring-indigo-500', 'focus:ring-red-500', 'focus:ring-emerald-500');
+      el.classList.add(ok ? 'border-emerald-500' : 'border-red-500', ok ? 'focus:ring-emerald-500' : 'focus:ring-red-500');
+      msg.textContent = ok ? 'Terlihat bagus.' : pesan;
+      msg.className = 'msg mt-1.5 text-xs ' + (ok ? 'text-emerald-600' : 'text-red-600');
+      return ok;
+    }
+
+    // Aturan validasi per field, dikelompokkan per tahap
+    var aturan = {
+      nama:    function () { return tandai($('nama'), $('nama').value.trim().length >= 3, 'Nama minimal 3 karakter.'); },
+      nisn:    function () { return tandai($('nisn'), /^\d{10}$/.test($('nisn').value), 'NISN harus 10 digit angka.'); },
+      lahir:   function () { return tandai($('lahir'), $('lahir').value !== '', 'Tanggal lahir wajib diisi.'); },
+      hp:      function () { return tandai($('hp'), /^08\d{8,11}$/.test($('hp').value), 'Gunakan format 08xxxxxxxxxx.'); },
+      ortu:    function () { return tandai($('ortu'), $('ortu').value.trim().length >= 3, 'Nama orang tua minimal 3 karakter.'); },
+      sekolah: function () { return tandai($('sekolah'), $('sekolah').value.trim().length >= 3, 'Asal sekolah wajib diisi.'); },
+      nilai:   function () { var n = parseFloat($('nilai').value); return tandai($('nilai'), n >= 60 && n <= 100, 'Nilai harus antara 60 dan 100.'); },
+      jurusan: function () { return tandai($('jurusan'), $('jurusan').value !== '', 'Pilih minimal satu jurusan.'); },
+      berkas:  function () { return tandai($('berkas'), $('berkas').files.length > 0, 'Unggah minimal satu berkas.'); }
+    };
+    var perTahap = { 1: ['nama', 'nisn', 'lahir', 'hp'], 2: ['ortu', 'sekolah', 'nilai'], 3: ['jurusan', 'berkas'] };
+
+    Object.keys(aturan).forEach(function (id) {
+      $(id).addEventListener('input', aturan[id]);
+      $(id).addEventListener('change', aturan[id]);
+    });
+
+    // Stepper
+    var tahap = 1;
+    function tampilTahap() {
+      document.querySelectorAll('.step').forEach(function (s) {
+        s.classList.toggle('hidden', Number(s.dataset.step) !== tahap);
+      });
+      document.querySelectorAll('#stepper .dot').forEach(function (d, i) {
+        var no = i + 1;
+        d.className = 'dot h-8 w-8 rounded-full flex items-center justify-center font-bold ' +
+          (no < tahap ? 'bg-emerald-500 text-white' : no === tahap ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-500');
+        d.textContent = no < tahap ? '✓' : no;
+      });
+      $('prev').classList.toggle('invisible', tahap === 1);
+      $('next').innerHTML = tahap === 3 ? 'Kirim Pendaftaran' : 'Lanjut &rarr;';
+    }
+
+    function tahapValid(n) {
+      var ok = true;
+      perTahap[n].forEach(function (id) { if (!aturan[id]()) ok = false; });
+      return ok;
+    }
+
+    $('prev').addEventListener('click', function () { if (tahap > 1) { tahap--; tampilTahap(); } });
+    $('next').addEventListener('click', function () {
+      if (!tahapValid(tahap)) return;
+      if (tahap < 3) { tahap++; tampilTahap(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      // Tahap terakhir: cek persetujuan lalu "kirim"
+      var m = $('msg-setuju');
+      if (!$('setuju').checked) {
+        m.textContent = 'Kamu harus menyetujui pernyataan ini.';
+        m.classList.remove('hidden');
+        return;
+      }
+      m.classList.add('hidden');
+      var no = 'PPDB-2027-' + String(Math.floor(Math.random() * 9000) + 1000);
+      $('sukses').textContent = '✅ Pendaftaran berhasil dikirim! Nomor pendaftaranmu: ' + no + '. Simpan nomor ini untuk cek status.';
+      $('sukses').classList.remove('hidden');
+      $('nav-btn').classList.add('hidden');
+    });
+
+    // Ringkasan live
+    function perbaruiRingkasan() {
+      $('r-nama').textContent = $('nama').value || '-';
+      $('r-nisn').textContent = $('nisn').value || '-';
+      $('r-sekolah').textContent = $('sekolah').value || '-';
+      $('r-nilai').textContent = $('nilai').value || '-';
+      $('r-jurusan').textContent = $('jurusan').value || '-';
+      var j = document.querySelector('input[name="jalur"]:checked');
+      $('r-jalur').textContent = j ? j.value : '-';
+      $('r-berkas').textContent = $('berkas').files.length + ' file';
+    }
+    $('form').addEventListener('input', perbaruiRingkasan);
+    $('form').addEventListener('change', perbaruiRingkasan);
+
+    tampilTahap();
+  </script>
+</body>
+</html>

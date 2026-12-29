@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Keahlian - PPDB SMKN 4 BANDUNG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-slate-50 text-slate-800">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-extrabold text-slate-900 tracking-wide">PPDB<span class="text-indigo-600"> SMKN 4 BANDUNG</span></a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="index.html" class="text-slate-600 hover:text-indigo-600 transition">Beranda</a>
+        <a href="katalog.html" class="text-indigo-600">Program Keahlian</a>
+        <a href="form-aksi.html" class="text-slate-600 hover:text-indigo-600 transition">Daftar Online</a>
+        <a href="login.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">Login Panitia</a>
+      </nav>
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Buka menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Beranda</a>
+      <a href="katalog.html" class="block px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600">Program Keahlian</a>
+      <a href="form-aksi.html" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Daftar Online</a>
+      <a href="login.html" class="block px-3 py-2 rounded-lg bg-indigo-600 text-white text-center">Login Panitia</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Program Keahlian</h1>
+    <p class="mt-2 text-slate-600">Pilih jurusan sesuai minatmu dan cek sisa kuota pendaftaran.</p>
+
+    <!-- SEARCH + FILTER -->
+    <div class="mt-6 bg-white p-4 rounded-xl border border-slate-200 space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="h-5 w-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+          <input id="search" type="text" placeholder="Cari nama jurusan..." class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        <select id="status" class="sm:w-52 px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">Semua Status Kuota</option>
+          <option value="Dibuka">Dibuka</option>
+          <option value="Terbatas">Hampir Penuh</option>
+          <option value="Penuh">Penuh</option>
+        </select>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <button data-kat="" class="badge px-3 py-1.5 rounded-full bg-indigo-600 text-white">Semua</button>
+        <button data-kat="Teknologi" class="badge px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Teknologi</button>
+        <button data-kat="Kreatif" class="badge px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Kreatif</button>
+        <button data-kat="Bisnis" class="badge px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Bisnis</button>
+        <button data-kat="Layanan" class="badge px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Layanan</button>
+      </div>
+    </div>
+
+    <!-- GRID JURUSAN (8 item) -->
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <article data-nama="rekayasa perangkat lunak rpl" data-kat="Teknologi" data-status="Terbatas" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-indigo-50 flex items-center justify-center text-5xl">💻</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Teknologi</span>
+          <h3 class="font-bold text-slate-900 mt-1">Rekayasa Perangkat Lunak</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 68 dari 72 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-11/12 bg-amber-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-amber-50 text-amber-700 font-semibold px-2.5 py-1 rounded-full">Hampir Penuh</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+
+      <article data-nama="teknik komputer jaringan tkj" data-kat="Teknologi" data-status="Dibuka" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-indigo-50 flex items-center justify-center text-5xl">🌐</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Teknologi</span>
+          <h3 class="font-bold text-slate-900 mt-1">Teknik Komputer &amp; Jaringan</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 40 dari 72 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-1/2 bg-emerald-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dibuka</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+
+      <article data-nama="desain komunikasi visual dkv" data-kat="Kreatif" data-status="Dibuka" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-rose-50 flex items-center justify-center text-5xl">🎨</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Kreatif</span>
+          <h3 class="font-bold text-slate-900 mt-1">Desain Komunikasi Visual</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 30 dari 36 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-5/6 bg-emerald-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dibuka</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+
+      <article data-nama="animasi" data-kat="Kreatif" data-status="Penuh" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-rose-50 flex items-center justify-center text-5xl">🎬</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Kreatif</span>
+          <h3 class="font-bold text-slate-900 mt-1">Animasi</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 36 dari 36 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-full bg-rose-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-rose-50 text-rose-700 font-semibold px-2.5 py-1 rounded-full">Penuh</span><span class="text-sm font-semibold text-slate-400 cursor-not-allowed">Ditutup</span></div></div>
+      </article>
+
+      <article data-nama="akuntansi keuangan lembaga akl" data-kat="Bisnis" data-status="Dibuka" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-amber-50 flex items-center justify-center text-5xl">📊</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Bisnis</span>
+          <h3 class="font-bold text-slate-900 mt-1">Akuntansi &amp; Keuangan Lembaga</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 35 dari 72 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-1/2 bg-emerald-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dibuka</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+
+      <article data-nama="bisnis digital pemasaran" data-kat="Bisnis" data-status="Terbatas" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-amber-50 flex items-center justify-center text-5xl">🛒</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Bisnis</span>
+          <h3 class="font-bold text-slate-900 mt-1">Bisnis Digital &amp; Pemasaran</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 33 dari 36 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-11/12 bg-amber-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-amber-50 text-amber-700 font-semibold px-2.5 py-1 rounded-full">Hampir Penuh</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+
+      <article data-nama="perhotelan" data-kat="Layanan" data-status="Dibuka" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-emerald-50 flex items-center justify-center text-5xl">🏨</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Layanan</span>
+          <h3 class="font-bold text-slate-900 mt-1">Perhotelan</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 12 dari 36 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-1/3 bg-emerald-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dibuka</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+
+      <article data-nama="farmasi klinis komunitas" data-kat="Layanan" data-status="Dibuka" class="item bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="h-32 bg-emerald-50 flex items-center justify-center text-5xl">💊</div>
+        <div class="p-4"><span class="text-xs text-indigo-600 font-semibold">Layanan</span>
+          <h3 class="font-bold text-slate-900 mt-1">Farmasi Klinis &amp; Komunitas</h3>
+          <p class="text-xs text-slate-500 mt-1">Terisi 20 dari 36 kursi</p>
+          <div class="h-1.5 mt-2 bg-slate-200 rounded-full"><div class="h-1.5 w-7/12 bg-emerald-500 rounded-full"></div></div>
+          <div class="mt-3 flex items-center justify-between"><span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Dibuka</span><a href="form-aksi.html" class="text-sm font-semibold text-indigo-600 hover:underline">Daftar</a></div></div>
+      </article>
+    </div>
+
+    <p id="empty" class="hidden mt-10 text-center text-slate-500">Tidak ada jurusan yang cocok dengan pencarianmu.</p>
+
+    <!-- PAGINATION -->
+    <nav class="mt-10 flex justify-center" aria-label="Pagination">
+      <ul class="inline-flex items-center space-x-1 text-sm">
+        <li><a href="#" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-400">&laquo;</a></li>
+        <li><a href="#" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white font-semibold">1</a></li>
+        <li><a href="#" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-100">2</a></li>
+        <li><a href="#" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-100">3</a></li>
+        <li><a href="#" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-100">&raquo;</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+      <p><span class="font-bold text-white">PPDB<span class="text-indigo-400"> Nusantara</span></span> &bull; Jl. Pendidikan No. 1, Bandung</p>
+      <p>&copy; 2026 Capstone Project XII RPL</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Filter: pencarian + status kuota + kategori
+    var kategori = '';
+    var search = document.getElementById('search');
+    var status = document.getElementById('status');
+    var items = document.querySelectorAll('.item');
+
+    function terapkanFilter() {
+      var q = search.value.toLowerCase().trim();
+      var tampil = 0;
+      items.forEach(function (el) {
+        var cocok =
+          el.dataset.nama.indexOf(q) !== -1 &&
+          (status.value === '' || el.dataset.status === status.value) &&
+          (kategori === '' || el.dataset.kat === kategori);
+        el.classList.toggle('hidden', !cocok);
+        if (cocok) tampil++;
+      });
+      document.getElementById('empty').classList.toggle('hidden', tampil > 0);
+    }
+
+    search.addEventListener('input', terapkanFilter);
+    status.addEventListener('change', terapkanFilter);
+
+    document.querySelectorAll('.badge').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        kategori = btn.dataset.kat;
+        document.querySelectorAll('.badge').forEach(function (b) {
+          b.className = 'badge px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200';
+        });
+        btn.className = 'badge px-3 py-1.5 rounded-full bg-indigo-600 text-white';
+        terapkanFilter();
+      });
+    });
+  </script>
+</body>
+</html>

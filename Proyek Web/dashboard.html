@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - PPDB SMKN 4 BANDUNG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Terapkan tema tersimpan sebelum halaman tampil (hindari kedip)
+    try { if (localStorage.getItem('tema') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+  </script>
+</head>
+<body class="font-sans bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
+
+  <!-- OVERLAY SIDEBAR MOBILE -->
+  <div id="overlay" class="hidden fixed inset-0 z-30 bg-slate-900/60 lg:hidden"></div>
+
+  <!-- SIDEBAR: fixed, tersembunyi di mobile, tampil di lg -->
+  <aside id="sidebar" class="hidden lg:flex fixed inset-y-0 left-0 z-40 w-64 flex-col justify-between bg-slate-900 text-slate-300">
+    <div>
+      <div class="p-6 border-b border-slate-800 flex items-start justify-between">
+        <div>
+          <span class="text-xl font-bold text-white tracking-wide">PPDB<span class="text-indigo-400">EMP4T</span></span>
+          <p class="text-xs text-slate-400 mt-1">Panel Admin</p>
+        </div>
+        <button id="close-sidebar" class="lg:hidden text-slate-400 hover:text-white" aria-label="Tutup menu">&#10005;</button>
+      </div>
+      <nav class="p-4 space-y-1 text-sm font-medium">
+        <a href="dashboard.html" class="block px-4 py-2.5 rounded-lg bg-indigo-600 text-white"> Dashboard</a>
+        <a href="#tabel" class="block px-4 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition"> Data Pendaftar</a>
+        <a href="#statistik" class="block px-4 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition"> Statistik</a>
+        <a href="#pengumuman" class="block px-4 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition"> Pengumuman</a>
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg hover:bg-slate-800 hover:text-white transition"> Lihat Situs</a>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-slate-800 text-xs text-slate-400">
+      Login sebagai: <span class="text-white font-semibold">Admin</span>
+      <a href="login.html" class="block mt-2 text-rose-400 hover:text-rose-300">Log Out</a>
+    </div>
+  </aside>
+
+  <!-- AREA KONTEN -->
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="sticky top-0 z-20 bg-white dark:bg-slate-900 shadow-sm px-4 sm:px-6 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <button id="open-sidebar" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Buka menu">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 class="text-lg font-bold text-slate-800 dark:text-white">Ringkasan PPDB</h1>
+      </div>
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <span class="text-sm text-slate-500 dark:text-slate-400 hidden sm:inline">Tahun Ajaran 2027/2028</span>
+        <button id="tema" class="p-2 rounded-lg text-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Ganti tema">🌓</button>
+        <button class="relative p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Notifikasi">
+          <span class="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900"></span>
+        </button>
+        <div class="h-9 w-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">CO</div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 space-y-6">
+
+      <!-- 4 KPI CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start justify-between">
+          <div><p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Total Pendaftar</p><p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">274</p><span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">▲ +18% minggu ini</span></div>
+          <div class="h-11 w-11 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center text-xl">🧑‍🎓</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start justify-between">
+          <div><p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Menunggu Verifikasi</p><p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">61</p><span class="text-xs text-rose-600 dark:text-rose-400 font-semibold">▼ -4% dari kemarin</span></div>
+          <div class="h-11 w-11 rounded-lg bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center text-xl">⏳</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start justify-between">
+          <div><p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Berkas Disetujui</p><p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">198</p><span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">▲ +11% minggu ini</span></div>
+          <div class="h-11 w-11 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center text-xl">✅</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-start justify-between">
+          <div><p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Berkas Ditolak</p><p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">15</p><span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">▲ +2% minggu ini</span></div>
+          <div class="h-11 w-11 rounded-lg bg-rose-100 dark:bg-rose-500/20 flex items-center justify-center text-xl">❌</div>
+        </div>
+      </div>
+
+      <!-- TABEL DATA PENDAFTAR -->
+      <div id="tabel" class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center gap-3">
+          <h2 class="font-bold text-slate-800 dark:text-white">Verifikasi Berkas Pendaftar Terbaru</h2>
+          <button id="btn-tambah" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 whitespace-nowrap">+ Tambah Data</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm whitespace-nowrap">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-6 font-semibold">No. Daftar</th>
+                <th class="py-3 px-6 font-semibold">Nama Calon Siswa</th>
+                <th class="py-3 px-6 font-semibold">Jurusan</th>
+                <th class="py-3 px-6 font-semibold">Jalur</th>
+                <th class="py-3 px-6 font-semibold">Status</th>
+                <th class="py-3 px-6 font-semibold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1001</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Aisyah Putri</td>
+                <td class="py-3.5 px-6">Rekayasa Perangkat Lunak</td>
+                <td class="py-3.5 px-6">Prestasi</td>
+                <td class="py-3.5 px-6"><span class="bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-full">Disetujui</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1002</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Bagas Pratama</td>
+                <td class="py-3.5 px-6">Teknik Komputer &amp; Jaringan</td>
+                <td class="py-3.5 px-6">Zonasi</td>
+                <td class="py-3.5 px-6"><span class="bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-full">Pending</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1003</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Citra Lestari</td>
+                <td class="py-3.5 px-6">Desain Komunikasi Visual</td>
+                <td class="py-3.5 px-6">Prestasi</td>
+                <td class="py-3.5 px-6"><span class="bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-full">Disetujui</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1004</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Ahmed Lukman</td>
+                <td class="py-3.5 px-6">Akuntansi &amp; Keuangan Lembaga</td>
+                <td class="py-3.5 px-6">Afirmasi</td>
+                <td class="py-3.5 px-6"><span class="bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 text-xs font-semibold px-2.5 py-1 rounded-full">Ditolak</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1005</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Nayla Suji</td>
+                <td class="py-3.5 px-6">Perhotelan</td>
+                <td class="py-3.5 px-6">Zonasi</td>
+                <td class="py-3.5 px-6"><span class="bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-full">Pending</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1006</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Fikri Ramadhan</td>
+                <td class="py-3.5 px-6">Bisnis Digital &amp; Pemasaran</td>
+                <td class="py-3.5 px-6">Perpindahan</td>
+                <td class="py-3.5 px-6"><span class="bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-full">Disetujui</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-1007</td>
+                <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white">Raisa Anggiani</td>
+                <td class="py-3.5 px-6">Farmasi Klinis &amp; Komunitas</td>
+                <td class="py-3.5 px-6">Zonasi</td>
+                <td class="py-3.5 px-6"><span class="bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-full">Pending</span></td>
+                <td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STATISTIK + PENGUMUMAN -->
+      <div class="grid xl:grid-cols-2 gap-6">
+        <div id="statistik" class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+          <h2 class="font-bold text-slate-800 dark:text-white">Statistik Pendaftar per Jurusan</h2>
+          <div class="mt-5 space-y-4 text-sm">
+            <div><div class="flex justify-between mb-1"><span>Rekayasa Perangkat Lunak</span><span class="text-slate-500 dark:text-slate-400">68</span></div><div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2 w-11/12 bg-indigo-500 rounded-full"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>Teknik Komputer &amp; Jaringan</span><span class="text-slate-500 dark:text-slate-400">40</span></div><div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2 w-1/2 bg-indigo-500 rounded-full"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>Desain Komunikasi Visual</span><span class="text-slate-500 dark:text-slate-400">30</span></div><div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2 w-5/12 bg-indigo-500 rounded-full"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>Akuntansi &amp; Keuangan Lembaga</span><span class="text-slate-500 dark:text-slate-400">35</span></div><div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2 w-1/2 bg-indigo-500 rounded-full"></div></div></div>
+            <div><div class="flex justify-between mb-1"><span>Bisnis Digital &amp; Pemasaran</span><span class="text-slate-500 dark:text-slate-400">33</span></div><div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2 w-5/12 bg-indigo-500 rounded-full"></div></div></div>
+          </div>
+        </div>
+
+        <div id="pengumuman" class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+          <h2 class="font-bold text-slate-800 dark:text-white">Pengumuman Kelulusan</h2>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60"><span class="text-lg">📢</span><div><p class="font-semibold text-slate-900 dark:text-white">Hasil Seleksi Gelombang 1</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Dijadwalkan 28 Februari 2027</p></div><span class="ml-auto bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-full">Draf</span></li>
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60"><span class="text-lg">📢</span><div><p class="font-semibold text-slate-900 dark:text-white">Jadwal Daftar Ulang</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">17 - 21 Mei 2027</p></div><span class="ml-auto bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-full">Terbit</span></li>
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60"><span class="text-lg">📢</span><div><p class="font-semibold text-slate-900 dark:text-white">Perpanjangan Jalur Zonasi</p><p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hingga 5 Mei 2027</p></div><span class="ml-auto bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-full">Terbit</span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: TAMBAH DATA -->
+  <div id="modal-tambah" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60" role="dialog" aria-modal="true" aria-labelledby="judul-tambah">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+        <h3 id="judul-tambah" class="font-bold text-slate-900 dark:text-white">Tambah Data Pendaftar</h3>
+        <button class="tutup-modal text-slate-400 hover:text-slate-600 dark:hover:text-white" aria-label="Tutup">&#10005;</button>
+      </div>
+      <form id="form-tambah" class="p-6 space-y-4">
+        <div>
+          <label for="m-nama" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nama Calon Siswa</label>
+          <input id="m-nama" type="text" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        <div>
+          <label for="m-jurusan" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Jurusan</label>
+          <select id="m-jurusan" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option>Rekayasa Perangkat Lunak</option><option>Teknik Komputer &amp; Jaringan</option><option>Desain Komunikasi Visual</option><option>Akuntansi &amp; Keuangan Lembaga</option><option>Bisnis Digital &amp; Pemasaran</option><option>Perhotelan</option><option>Farmasi Klinis &amp; Komunitas</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="m-jalur" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Jalur</label>
+            <select id="m-jalur" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option>Zonasi</option><option>Prestasi</option><option>Afirmasi</option><option>Perpindahan</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-status" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Status</label>
+            <select id="m-status" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option>Pending</option><option>Disetujui</option><option>Ditolak</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" class="tutup-modal px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI HAPUS -->
+  <div id="modal-hapus" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60" role="dialog" aria-modal="true" aria-labelledby="judul-hapus">
+    <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 p-6 text-center">
+      <div class="mx-auto h-12 w-12 rounded-full bg-rose-100 dark:bg-rose-500/20 text-2xl flex items-center justify-center">⚠️</div>
+      <h3 id="judul-hapus" class="mt-4 font-bold text-slate-900 dark:text-white">Hapus data pendaftar ini?</h3>
+      <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Data yang dihapus tidak dapat dikembalikan.</p>
+      <div class="mt-6 flex justify-center gap-3">
+        <button class="tutup-modal px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
+        <button id="konfirmasi-hapus" class="px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+
+    // ---- Sidebar mobile ----
+    function bukaSidebar() {
+      $('sidebar').classList.remove('hidden');
+      $('sidebar').classList.add('flex');
+      $('overlay').classList.remove('hidden');
+    }
+    function tutupSidebar() {
+      $('sidebar').classList.add('hidden');
+      $('sidebar').classList.remove('flex');
+      $('overlay').classList.add('hidden');
+    }
+    $('open-sidebar').addEventListener('click', bukaSidebar);
+    $('close-sidebar').addEventListener('click', tutupSidebar);
+    $('overlay').addEventListener('click', tutupSidebar);
+
+    // ---- Dark mode ----
+    $('tema').addEventListener('click', function () {
+      var gelap = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('tema', gelap ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    // ---- Modal ----
+    function buka(id) { $(id).classList.remove('hidden'); }
+    function tutup() {
+      $('modal-tambah').classList.add('hidden');
+      $('modal-hapus').classList.add('hidden');
+    }
+    document.querySelectorAll('.tutup-modal').forEach(function (b) { b.addEventListener('click', tutup); });
+    ['modal-tambah', 'modal-hapus'].forEach(function (id) {
+      $(id).addEventListener('click', function (e) { if (e.target === $(id)) tutup(); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
+
+    $('btn-tambah').addEventListener('click', function () { buka('modal-tambah'); $('m-nama').focus(); });
+
+    // ---- Hapus baris (event delegation agar baris baru juga berfungsi) ----
+    var barisTerpilih = null;
+    $('tbody').addEventListener('click', function (e) {
+      if (e.target.classList.contains('btn-hapus')) {
+        barisTerpilih = e.target.closest('tr');
+        buka('modal-hapus');
+      }
+    });
+    $('konfirmasi-hapus').addEventListener('click', function () {
+      if (barisTerpilih) barisTerpilih.remove();
+      barisTerpilih = null;
+      tutup();
+    });
+
+    // ---- Tambah baris ----
+    var badge = {
+      'Disetujui': 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+      'Pending':   'bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
+      'Ditolak':   'bg-rose-50 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
+    };
+    var nomor = 1008;
+    $('form-tambah').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nama = $('m-nama').value.trim();
+      if (!nama) return;
+      var tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/50';
+      tr.innerHTML =
+        '<td class="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400">PPDB-2027-' + (nomor++) + '</td>' +
+        '<td class="py-3.5 px-6 font-medium text-slate-900 dark:text-white"></td>' +
+        '<td class="py-3.5 px-6">' + $('m-jurusan').value + '</td>' +
+        '<td class="py-3.5 px-6">' + $('m-jalur').value + '</td>' +
+        '<td class="py-3.5 px-6"><span class="' + badge[$('m-status').value] + ' text-xs font-semibold px-2.5 py-1 rounded-full">' + $('m-status').value + '</span></td>' +
+        '<td class="py-3.5 px-6 text-right space-x-3"><button class="text-slate-600 dark:text-slate-300 hover:underline font-medium">Detail</button><button class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Edit</button><button class="btn-hapus text-rose-600 dark:text-rose-400 hover:underline font-medium">Hapus</button></td>';
+      tr.children[1].textContent = nama; // textContent: aman dari injeksi HTML
+      $('tbody').prepend(tr);
+      $('form-tambah').reset();
+      tutup();
+    });
+  </script>
+</body>
+</html>
